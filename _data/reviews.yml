@@ -1,0 +1,15 @@
+# Real customer reviews ONLY. Do not fabricate.
+# Copy reviews (with permission) from your Google Business Profile.
+# While this list is empty the site shows an honest "reviews coming" note
+# instead of fake testimonials.
+#
+# Format:
+# - name: "Sandra K."
+#   location: "[TOWN]"
+#   rating: 5
+#   date: "2026-05-12"
+#   service: "Water heater replacement"
+#   text: >-
+#     Exact words the customer wrote.
+
+reviews: []

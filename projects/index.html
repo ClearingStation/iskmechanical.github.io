@@ -1,0 +1,20 @@
+---
+layout: default
+title: "Our Work"
+description: "Real plumbing jobs completed in Selkirk and Winnipeg: the problem, what we found, what we did, and the result."
+permalink: /projects/
+---
+{% assign c = site.data.company %}
+<div class="wrap">
+  <header class="page-head">
+    <p class="kicker">Real jobs</p>
+    <h1>Work we've actually done</h1>
+    <p class="lede">The problem, what we found, what we did, and how it turned out. No stock photos, no invented case studies.</p>
+  </header>
+  <ul class="link-rows">
+    {% for p in site.projects %}
+    <li><a href="{{ p.url | relative_url }}"><strong>{{ p.title }}</strong><span>{{ p.location }}</span></a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% include cta.html heading="Have a similar problem?" lede="Tell us what's happening. We'll tell you what we'd check first." %}

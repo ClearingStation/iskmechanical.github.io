@@ -1,0 +1,79 @@
+---
+layout: default
+---
+{% assign c = site.data.company %}
+<article class="service-page">
+  <div class="wrap">
+    {% include breadcrumbs.html section="Services" section_url="/services/" %}
+    <header class="page-head">
+      <p class="kicker">{{ c.town }} &amp; {{ c.city }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="lede">{{ page.summary }}</p>
+      <div class="cta-actions">
+        <a class="btn btn-call btn-lg" href="tel:{{ c.phone_tel }}" data-track="call-service-{{ page.slug }}">Call {{ c.phone }}</a>
+        <a class="btn btn-ghost btn-lg" href="{{ '/contact/' | relative_url }}" data-track="request-service-{{ page.slug }}">Request service</a>
+      </div>
+      {% if page.emergency %}<p class="notice-emergency">Emergencies: {{ c.emergency_note }}</p>{% endif %}
+    </header>
+
+    <div class="service-body">
+      {% if page.problem %}
+      <section>
+        <h2>The problem</h2>
+        {{ page.problem | markdownify }}
+      </section>
+      {% endif %}
+
+      {% if page.diagnosis %}
+      <section>
+        <h2>What usually causes it</h2>
+        <ul class="rule-list">
+          {% for d in page.diagnosis %}<li>{{ d }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% endif %}
+
+      {% if page.solution %}
+      <section>
+        <h2>How we fix it</h2>
+        {{ page.solution | markdownify }}
+      </section>
+      {% endif %}
+
+      {{ content }}
+
+      {% if page.expect %}
+      <section>
+        <h2>What to expect when you call</h2>
+        <ol class="steps">
+          {% for e in page.expect %}<li>{{ e }}</li>{% endfor %}
+        </ol>
+      </section>
+      {% endif %}
+
+      {% if page.photo_src %}
+      {% include photo.html src=page.photo_src alt=page.photo_alt class="photo-wide" %}
+      {% else %}
+      {% include photo.html label=page.photo_label class="photo-wide" %}
+      {% endif %}
+    </div>
+
+    {% include callback.html %}
+
+    {% include reviews.html limit=2 heading="From customers we've helped" %}
+    {% include faq.html faq=page.faq %}
+  </div>
+
+  {% include cta.html heading=page.cta_heading %}
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": {{ page.title | jsonify }},
+  "provider": {"@type": "Plumber", "name": {{ c.name | jsonify }}, "url": "{{ site.url }}{{ site.baseurl }}/"},
+  {% unless c.town contains "[" %}"areaServed": [{{ c.town | jsonify }}, {{ c.city | jsonify }}],{% endunless %}
+  "description": {{ page.summary | jsonify }}
+}
+</script>

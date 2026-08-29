@@ -1,0 +1,20 @@
+---
+layout: default
+title: "Plumbing Guides"
+description: "Straight answers to the plumbing questions homeowners in Selkirk and Winnipeg actually ask."
+permalink: /guides/
+---
+{% assign c = site.data.company %}
+<div class="wrap">
+  <header class="page-head">
+    <p class="kicker">Homeowner guides</p>
+    <h1>Straight answers</h1>
+    <p class="lede">What's actually wrong, what you can safely do yourself, and when to call. Written by plumbers, not marketers.</p>
+  </header>
+  <ul class="link-rows">
+    {% for g in site.guides %}
+    <li><a href="{{ g.url | relative_url }}"><strong>{{ g.title }}</strong><span>{{ g.summary | truncate: 100 }}</span></a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% include cta.html %}

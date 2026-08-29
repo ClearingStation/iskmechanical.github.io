@@ -1,0 +1,16 @@
+---
+layout: default
+title: "Page not found"
+permalink: /404.html
+sitemap: false
+---
+{% assign c = site.data.company %}
+<div class="wrap" style="padding:4rem 1.25rem">
+  <p class="kicker">404</p>
+  <h1>That page has sprung a leak.</h1>
+  <p class="lede">The page you're after isn't here — but we are.</p>
+  <div class="cta-actions">
+    <a class="btn btn-call btn-lg" href="tel:{{ c.phone_tel }}" data-track="call-404">Call {{ c.phone }}</a>
+    <a class="btn btn-ghost btn-lg" href="{{ '/' | relative_url }}">Back to the homepage</a>
+  </div>
+</div>

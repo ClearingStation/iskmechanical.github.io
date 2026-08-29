@@ -1,0 +1,15 @@
+{%- comment -%}
+Photo component. While no real photo exists, renders a clearly-marked
+brand-styled image slot instead of stock imagery. Real photos of ISK's
+actual work beat stock every time — see README "Image guide".
+  Placeholder: {% include photo.html label="Crew on a Selkirk jobsite — 800x1000" %}
+  Real photo:  {% include photo.html src="/assets/img/crew.webp" alt="ISK crew installing rough-in" %}
+{%- endcomment -%}
+{% if include.src %}
+<img class="photo {{ include.class }}" src="{{ include.src | relative_url }}" alt="{{ include.alt }}"
+     loading="lazy" decoding="async" width="{{ include.width | default: 1200 }}" height="{{ include.height | default: 800 }}">
+{% else %}
+<figure class="photo-placeholder {{ include.class }}" aria-label="Placeholder for photo: {{ include.label }}">
+  <figcaption>{{ include.label }}</figcaption>
+</figure>
+{% endif %}

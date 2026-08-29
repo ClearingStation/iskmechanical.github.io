@@ -1,0 +1,35 @@
+{% assign c = site.data.company %}
+{% assign reviews = site.data.reviews.reviews %}
+{% assign limit = include.limit | default: 4 %}
+{%- comment -%}
+Renders nothing until there is something real to show: either reviews in
+_data/reviews.yml or a google_business_url in _data/company.yml. An empty
+reviews section only advertises that nobody has vouched for you yet.
+{%- endcomment -%}
+{% if reviews.size > 0 or c.google_business_url != "" %}
+<section class="reviews-block">
+  <h2>{{ include.heading | default: "In customers' own words" }}</h2>
+  {% if reviews.size > 0 %}
+  <div class="review-list">
+    {% for r in reviews limit: limit %}
+    <blockquote class="review">
+      <p class="review-stars" aria-label="{{ r.rating }} out of 5 stars">{% for i in (1..r.rating) %}★{% endfor %}</p>
+      <p class="review-text">{{ r.text }}</p>
+      <footer>
+        <span class="review-name">{{ r.name }}</span>
+        {% if r.location %}<span> · {{ r.location }}</span>{% endif %}
+        {% if r.service %}<span> · {{ r.service }}</span>{% endif %}
+      </footer>
+    </blockquote>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="review-pending">Reviews are published here word for word, with the customer's permission — the first ones are on their way over from Google.</p>
+  {% endif %}
+  {% if c.google_business_url != "" %}
+  <a class="btn btn-ghost" href="{{ c.google_business_url }}" rel="noopener" data-track="reviews-google">Read all reviews on Google</a>
+  {% elsif reviews.size > 0 %}
+  <a class="btn btn-ghost" href="{{ '/reviews/' | relative_url }}">Read all reviews</a>
+  {% endif %}
+</section>
+{% endif %}

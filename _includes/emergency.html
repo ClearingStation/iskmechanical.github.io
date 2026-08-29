@@ -1,0 +1,26 @@
+{% assign c = site.data.company %}
+{% if c.emergency_service %}
+<section class="emergency band-dark" id="emergency">
+  <div class="wrap">
+    <p class="kicker kicker-light">Emergency</p>
+    <h2>Plumbing <em>emergency?</em></h2>
+    <p class="emergency-lede">First: shut off the main if you can — the valve is usually where the water line enters the house. Then call. We'll talk you through what to do before anyone's even on the road.</p>
+    <ul class="emergency-list">
+      <li>Burst pipes</li>
+      <li>Major leaks</li>
+      <li>Sewer backups</li>
+      <li>No water</li>
+      <li>Frozen pipes</li>
+      <li>Water heater failures</li>
+    </ul>
+    <div class="cta-actions">
+      <a class="btn btn-call btn-lg" href="tel:{{ c.phone_tel }}" data-track="call-emergency">Call {{ c.phone }}</a>
+      <a class="btn btn-ghost-light btn-lg" href="{{ '/services/emergency-plumbing/' | relative_url }}">Emergency Service Details</a>
+    </div>
+    {% if c.sms_enabled %}
+    <p class="emergency-text">Can't talk right now? <a href="sms:{{ c.phone_tel }}" data-track="text-emergency">Text a photo of the problem</a> to {{ c.phone }} — we'll tell you how bad it is and what to do next.</p>
+    {% endif %}
+    <p class="emergency-note">{{ c.emergency_note }}</p>
+  </div>
+</section>
+{% endif %}

@@ -1,0 +1,10 @@
+{% assign c = site.data.company %}
+<!-- Persistent mobile call bar. Hidden on desktop via CSS. -->
+<div class="call-bar">
+  <a class="btn btn-call" href="tel:{{ c.phone_tel }}" data-track="call-mobile-bar">Call Now</a>
+  {% if c.sms_enabled %}
+  <a class="btn btn-text" href="sms:{{ c.phone_tel }}" data-track="text-mobile-bar">Text</a>
+  {% else %}
+  <a class="btn btn-ghost-light" href="{% if c.booking_url != '' %}{{ c.booking_url }}{% else %}{{ '/contact/' | relative_url }}{% endif %}" data-track="book-mobile-bar">Book</a>
+  {% endif %}
+</div>

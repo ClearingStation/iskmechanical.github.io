@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{% assign c = site.data.company %}
+<article class="guide-page">
+  <div class="wrap wrap-narrow">
+    {% include breadcrumbs.html section="Guides" section_url="/guides/" %}
+    <header class="page-head">
+      <p class="kicker">Homeowner guide</p>
+      <h1>{{ page.title }}</h1>
+      <p class="lede">{{ page.summary }}</p>
+    </header>
+    <div class="prose">
+      {{ content }}
+    </div>
+    <aside class="guide-help">
+      <h2>Dealing with this right now?</h2>
+      <p>{{ c.name }} handles this every week in {{ c.town }} and {{ c.city }}. Call and tell us what's happening — we'll tell you the next step, even if it's something you can do yourself for free. The call doesn't commit you to anything; leaving it alone usually does.</p>
+      <div class="cta-actions" style="margin-bottom:0">
+        <a class="btn btn-call btn-lg" href="tel:{{ c.phone_tel }}" data-track="call-guide-{{ page.slug }}">Call {{ c.phone }}</a>
+        {% if c.sms_enabled %}<a class="btn btn-text btn-lg" href="sms:{{ c.phone_tel }}" data-track="text-guide-{{ page.slug }}">Text a Photo</a>{% endif %}
+      </div>
+    </aside>
+    {% include faq.html faq=page.faq %}
+  </div>
+</article>

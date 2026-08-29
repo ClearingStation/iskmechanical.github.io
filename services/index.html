@@ -1,0 +1,21 @@
+---
+layout: default
+title: "Plumbing Services"
+description: "All plumbing services offered in Selkirk and Winnipeg: emergency plumbing, drains, sewer, water heaters, leaks, and more."
+permalink: /services/
+---
+{% assign c = site.data.company %}
+<div class="wrap">
+  <header class="page-head">
+    <p class="kicker">{{ c.town }} &amp; {{ c.city }}</p>
+    <h1>Services</h1>
+    <p class="lede">If water runs through it, we work on it. Every service below is one we actually provide — no padding.</p>
+  </header>
+  <ul class="link-rows">
+    {% assign services = site.services | sort: "order" %}
+    {% for s in services %}
+    <li><a href="{{ s.url | relative_url }}"><strong>{{ s.title }}</strong><span>{{ s.symptom }}</span></a></li>
+    {% endfor %}
+  </ul>
+</div>
+{% include cta.html heading="Not sure which service you need?" lede="Describe the problem. We'll figure out the rest — that's our job, not yours." %}

@@ -1,0 +1,52 @@
+{% assign c = site.data.company %}
+<footer class="site-footer">
+  <!-- Massive footer CTA -->
+  <div class="wrap footer-cta">
+    <p class="kicker kicker-light">One more thing</p>
+    <h2>Water where it<br>shouldn't be?</h2>
+    <a class="footer-tel" href="tel:{{ c.phone_tel }}" data-track="call-footer-giant">{{ c.phone }}</a>
+    {% if c.sms_enabled %}
+    <p class="footer-tel-sub">or <a href="sms:{{ c.phone_tel }}" data-track="text-footer">text us a photo</a> — a picture tells a plumber more than a paragraph.</p>
+    {% endif %}
+  </div>
+
+  <div class="wrap footer-grid">
+    <div class="footer-co">
+      <p class="footer-name">{{ c.name }}</p>
+      <p>Plumbing, heating &amp; gas in {{ c.town }}, Gimli, the Interlake and {{ c.city }}.</p>
+      <p><a href="tel:{{ c.phone_tel }}" data-track="call-footer">{{ c.phone }}</a></p>
+      <p><a href="mailto:{{ c.email }}">{{ c.email }}</a></p>
+      <p>{{ c.address }}, {{ c.town }}, {{ c.region }} {{ c.postal_code }}</p>
+      <p>{{ c.hours }}</p>
+      {% if c.emergency_service %}<p>{{ c.emergency_note }}</p>{% endif %}
+    </div>
+    <nav class="footer-nav" aria-label="Services">
+      <p class="footer-head">Services</p>
+      {% assign sorted_services = site.services | sort: "order" %}
+      {% for s in sorted_services limit: 8 %}
+      <a href="{{ s.url | relative_url }}">{{ s.title }}</a>
+      {% endfor %}
+      <a href="{{ '/services/' | relative_url }}">All services</a>
+    </nav>
+    <nav class="footer-nav" aria-label="Company">
+      <p class="footer-head">Company</p>
+      <a href="{{ '/commercial/' | relative_url }}">Commercial plumbing</a>
+      <a href="{{ '/areas/' | relative_url }}">Service areas</a>
+      <a href="{{ '/reviews/' | relative_url }}">Reviews</a>
+      <a href="{{ '/projects/' | relative_url }}">Our work</a>
+      <a href="{{ '/guides/' | relative_url }}">Plumbing guides</a>
+      <a href="{{ '/about/' | relative_url }}">About us</a>
+      <a href="{{ '/contact/' | relative_url }}">Contact</a>
+      {% if c.google_business_url != "" %}<a href="{{ c.google_business_url }}" rel="noopener">Google Business Profile</a>{% endif %}
+    </nav>
+  </div>
+
+  <div class="footer-legal">
+    <div>© {{ site.time | date: "%Y" }} {{ c.legal_name }}</div>
+    <div>{{ c.gst_line }} — {{ c.town }}, {{ c.region }}</div>
+    <div>Licensed &amp; Insured · License: {{ c.license }}</div>
+  </div>
+
+  <!-- Colossal cropped wordmark -->
+  <div class="footer-giant" aria-hidden="true">ISK&nbsp;MECHANICAL</div>
+</footer>

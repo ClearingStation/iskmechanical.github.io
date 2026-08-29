@@ -1,0 +1,207 @@
+---
+layout: default
+title: "Commercial Plumbing & Mechanical"
+description: "Commercial plumbing and mechanical contractors in Selkirk, Manitoba. New builds, tenant fit-ups, gas fitting and mechanical takeovers for general contractors across Winnipeg and the Interlake. Request a bid."
+permalink: /commercial/
+audience: commercial
+---
+{% assign c = site.data.company %}
+
+<!-- COMMERCIAL HERO -->
+<section class="hero band-dark">
+  {% include hero-bg.html %}
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Commercial Plumbing · {{ c.town }}, {{ c.region }}
+      </div>
+      <h1>Plumbing built for <em>commercial</em> schedules.</h1>
+      <p class="lead">The mechanical sub you award is the one you live with — through rough-in, inspections, and everything that gets poured over. {{ c.name }} works with general contractors across {{ c.region }} on new builds, fit-ups and takeovers, with the paperwork up front and the number in writing before you commit.</p>
+      <div class="cta-actions">
+        <a class="btn btn-call btn-lg" href="#bid" data-track="bid-hero">Request a Bid</a>
+        <a class="btn btn-ghost-light btn-lg" href="#com-services">Our Services</a>
+      </div>
+      <ul class="hero-creds">
+        {% for cred in c.credentials %}<li>{{ cred }}</li>{% endfor %}
+      </ul>
+    </div>
+    <aside class="hero-card">
+      <h3>Bid Request</h3>
+      <div class="sub">What to expect</div>
+      <ul class="checklist">
+        <li>A real person replies, not an auto-responder</li>
+        <li>License, WCB &amp; COI provided with every bid</li>
+        <li>Fixed-price commercial quote with scope in writing</li>
+        <li>Direct line to the project lead</li>
+      </ul>
+      <a class="btn btn-call" href="#bid" data-track="bid-hero-card">Send Your Plans</a>
+    </aside>
+  </div>
+</section>
+
+<!-- BUILT FOR GCs -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Built for general contractors</p>
+      <h2>Straightforward work.<br>Clean paperwork.</h2>
+      <p class="lede">We keep it simple: a clear bid, a real schedule, and documentation that's ready when the inspector arrives.</p>
+    </div>
+    <div class="why-grid">
+      <div><div class="why-num">01 / Pricing</div><h3>Fixed-price commercial bids</h3><p>Line-item quotes with scope, exclusions, and schedule in writing. Change orders priced and approved before the work starts.</p></div>
+      <div><div class="why-num">02 / Paperwork</div><h3>Documents with the bid</h3><p>Copy of license, WCB clearance, and certificate of insurance delivered up front. You can onboard us to the project without chasing.</p></div>
+      <div><div class="why-num">03 / Communication</div><h3>One point of contact</h3><p>A named project lead on every job. You get their direct line, not a call queue. If something changes, you hear it from us first.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROPERTY MANAGERS & THE COTTAGE CORRIDOR -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Property managers &amp; operators</p>
+      <h2>One contact.<br>A recurring lead off your plate.</h2>
+      <p class="lede">Property managers, trailer-park operators and cottage associations across the Interlake keep us on call as their mechanical contractor — tanks, pumps, water mains, boiler startups and shutdowns, handled unit after unit without re-quoting the relationship every time.</p>
+    </div>
+    <div class="why-grid">
+      <div><div class="why-num">01 / Portfolio</div><h3>Rental &amp; park portfolios</h3><p>Tank and pump swaps, suite plumbing and water-main repairs across multiple units, invoiced cleanly per property.</p></div>
+      <div><div class="why-num">02 / Seasonal</div><h3>Cottage openings &amp; closings</h3><p>Scheduled spring startups and fall winterizations for cottage groups from Sandy Hook to Victoria Beach — booked once, on the calendar every year.</p></div>
+      <div><div class="why-num">03 / On call</div><h3>A number that answers</h3><p>When a tenant has no hot water or a park main lets go, you call one number and it's handled — with the paperwork your owners expect.</p></div>
+    </div>
+    <div class="cta-actions" style="margin-top:2rem">
+      <a class="btn btn-call btn-lg" href="#bid" data-track="pm-quote">Set Up an On-Call Arrangement</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMERCIAL SERVICES -->
+<section class="com-services band-dark" id="com-services">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker kicker-light">Services</p>
+      <h2>Commercial plumbing<br>&amp; <em>mechanical.</em></h2>
+      <p class="lede" style="color:var(--dark-body)">Ground-up construction, tenant fit-ups, and service work across {{ c.region }}.</p>
+    </div>
+    <div class="com-grid">
+      <div><div class="com-num">01</div><h3>New Construction</h3><p>Underground and above-grade rough-in for commercial and multi-unit builds.</p></div>
+      <div><div class="com-num">02</div><h3>Tenant Fit-Ups</h3><p>Retail, office, and restaurant build-outs with tight schedule coordination.</p></div>
+      <div><div class="com-num">03</div><h3>Gas Fitting</h3><p>Natural gas and propane installations for rooftop units, kitchens, and process piping.</p></div>
+      <div><div class="com-num">04</div><h3>Hydronic Heating</h3><p>Boiler installs, in-floor radiant, and snow-melt systems with full commissioning.</p></div>
+      <div><div class="com-num">05</div><h3>Drain &amp; Waste</h3><p>DWV installs, hydro-jetting, camera inspection, and grease interceptors.</p></div>
+      <div><div class="com-num">06</div><h3>Service &amp; Maintenance</h3><p>Preventative contracts and response work for commercial operators.</p></div>
+      <div><div class="com-num">07</div><h3>Mechanical Takeovers</h3><p>Step into active jobsites mid-stream and close out the scope cleanly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ON THE GROUND -->
+<section class="section">
+  <div class="wrap area-cols">
+    {% include photo.html src="/assets/img/crew.webp" alt="Crew at work on a jobsite" %}
+    <div>
+      <p class="kicker">On the ground</p>
+      <h2>Local crew. Real jobsites. Manitoba built.</h2>
+      <p class="lede">Based in {{ c.town }} with crews mobile across {{ c.city }} and the Interlake. Close enough to be on-site fast, established enough to staff real commercial work, and small enough that your project doesn't get handed off to a stranger.</p>
+      <p class="lede" style="margin-top:0.75rem">If you'd rather see work than read about it — ask. We'll walk you through recent rough-ins and finished installs before you sign anything.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How we work</p>
+      <h2>Four steps, start to close-out.</h2>
+      <p class="lede">The same process, every project.</p>
+    </div>
+    {% include photo.html src="/assets/img/gauges.webp" alt="Valves and pipework in a mechanical room" class="photo-wide" %}
+    <ol class="steps">
+      <li><strong>Walkthrough</strong> Site visit or plan review. We flag what could cost you later — before it's under concrete, not after.</li>
+      <li><strong>Bid</strong> Fixed-price quote with scope, exclusions, schedule and compliance documents. What you award is what you get.</li>
+      <li><strong>Execute</strong> Start date confirmed, foreman assigned, materials staged before mobilization — your critical path stays yours.</li>
+      <li><strong>Hand-Off</strong> Inspection passed, as-builts and O&amp;M package delivered. Close the file and move on.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- BID REQUEST -->
+<section class="section band-dark" id="bid">
+  <div class="wrap area-cols" style="align-items:start">
+    <div>
+      <p class="kicker kicker-light">Get in touch</p>
+      <h2>Send us the <em>plans.</em></h2>
+      <p class="lede" style="color:var(--dark-body)">Awarding mechanical is a decision you live with for the whole job — so find out everything about us before you sign anything. Send the project over and you'll get a real answer, a fixed number, and every document you need to onboard us. Asking costs you nothing.</p>
+      <div style="margin-top:2rem; border-top:1px solid var(--line-dark); padding-top:1.5rem">
+        <p style="margin-bottom:0.75rem"><span class="bid-label">Phone</span><a href="tel:{{ c.phone_tel }}" data-track="call-bid" style="color:#fff;font-weight:600;text-decoration:none">{{ c.phone }}</a></p>
+        <p style="margin-bottom:0.75rem"><span class="bid-label">Email</span><a href="mailto:{{ c.email }}" data-track="email-bid" style="color:#fff;font-weight:600;text-decoration:none">{{ c.email }}</a></p>
+        <p><span class="bid-label">Location</span><span style="color:var(--dark-body)">{{ c.town }}, {{ c.region }}</span></p>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>Request a Bid</h3>
+      <div class="sub">Leave your details and a bit about the project</div>
+      {% if c.form_endpoint != "" %}
+      <form class="form callback-form" action="{{ c.form_endpoint }}" method="POST" style="margin:0">
+        <input type="hidden" name="page" value="{{ page.url }}">
+        <input type="hidden" name="lead_type" value="commercial-bid">
+        <input type="hidden" name="_subject" value="Commercial bid request — website">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+        {% if site.url != "" %}<input type="hidden" name="_next" value="{{ site.url }}{{ '/thanks/' | relative_url }}">{% endif %}
+        <div><label for="b-name">Your Name</label><input id="b-name" name="name" type="text" required autocomplete="name"></div>
+        <div><label for="b-company">Company</label><input id="b-company" name="company" type="text" placeholder="GC / firm name"></div>
+        <div><label for="b-email">Email</label><input id="b-email" name="email" type="email" required autocomplete="email"></div>
+        <div><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" required autocomplete="tel"></div>
+        <div class="cb-full">
+          <label for="b-type">Project Type</label>
+          <select id="b-type" name="project_type">
+            <option>New Commercial Construction</option>
+            <option>Tenant Fit-Up / Renovation</option>
+            <option>Mechanical Takeover</option>
+            <option>Service &amp; Maintenance</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="cb-full">
+          <label for="b-details">Project Details</label>
+          <textarea id="b-details" name="message" rows="4" placeholder="Scope, location, timeline…"></textarea>
+        </div>
+        <button class="btn btn-call cb-full" type="submit" data-track="bid-submit">Submit Bid Request</button>
+      </form>
+      {% else %}
+      <ul class="checklist">
+        <li>Email drawings and scope to {{ c.email }}</li>
+        <li>Or call — we'll talk through it in ten minutes</li>
+      </ul>
+      <div class="cta-actions" style="margin:0; flex-direction:column">
+        <a class="btn btn-call" href="mailto:{{ c.email }}?subject=Bid%20Request" data-track="email-bid-card">Email the Plans</a>
+        <a class="btn btn-ghost-light" href="tel:{{ c.phone_tel }}" data-track="call-bid-card">Call {{ c.phone }}</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- CROSSOVER TO RESIDENTIAL -->
+<section class="crossover">
+  <div class="wrap">
+    <div>
+      <h2>Homeowner with a plumbing problem?</h2>
+      <p>Same licensed crews, same straight answers — drains, water heaters, leaks and emergencies.</p>
+    </div>
+    <a class="btn btn-ghost" href="{{ '/' | relative_url }}" data-track="to-residential">Homeowner Services →</a>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Commercial plumbing and mechanical contracting",
+  "provider": {"@type": "Plumber", "name": {{ c.name | jsonify }}, "url": "{{ site.url }}{{ site.baseurl }}/"},
+  "areaServed": ["Selkirk", "Winnipeg", "Interlake Region"],
+  "audience": {"@type": "BusinessAudience", "name": "General contractors and commercial property operators"},
+  "description": {{ page.description | jsonify }}
+}
+</script>

@@ -1,0 +1,17 @@
+---
+layout: default
+title: "Got it — we'll call you"
+description: "Your request is in. A real person from ISK Mechanical Services will call you back."
+permalink: /thanks/
+sitemap: false
+---
+{% assign c = site.data.company %}
+<div class="wrap" style="padding:4rem 1.75rem 5rem">
+  <p class="kicker">Request received</p>
+  <h1>Got it. We'll call you.</h1>
+  <p class="lede">Your request just landed with our team — not a call centre. When we call, we'll listen first, then tell you the next step. Nothing gets booked or billed until you say so. If water is actively going somewhere it shouldn't, don't wait for us — call now.</p>
+  <div class="cta-actions">
+    <a class="btn btn-call btn-lg" href="tel:{{ c.phone_tel }}" data-track="call-thanks">Call {{ c.phone }}</a>
+    <a class="btn btn-ghost btn-lg" href="{{ '/' | relative_url }}">Back to the Homepage</a>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{% assign c = site.data.company %}
+<article class="local-page">
+  <div class="wrap">
+    {% include breadcrumbs.html section="Service Areas" section_url="/areas/" %}
+    <header class="page-head">
+      <p class="kicker">{{ page.town }} &amp; area · same or next day</p>
+      <h1>{{ page.title }}</h1>
+      <p class="page-price">{{ page.price }}</p>
+      <p class="lede">{{ page.summary }}</p>
+      <div class="cta-actions">
+        <a class="btn btn-call btn-lg" href="tel:{{ c.phone_tel }}" data-track="call-local-{{ page.slug }}">Call {{ c.phone }}</a>
+        {% if c.sms_enabled %}<a class="btn btn-ghost btn-lg" href="sms:{{ c.phone_tel }}" data-track="text-local-{{ page.slug }}">Text Us a Photo</a>{% endif %}
+      </div>
+    </header>
+
+    <div class="service-body">
+      <section>
+        <h2>Why {{ page.town }} calls us for this</h2>
+        {{ content }}
+        <ul class="rule-list">
+          {% for p in page.points %}<li>{{ p }}</li>{% endfor %}
+        </ul>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li><strong>Call and tell us what stopped working</strong> A photo of the unit and its rating plate is all we need.{% if c.sms_enabled %} <a href="sms:{{ c.phone_tel }}">Text it to {{ c.phone }}</a>.{% endif %}</li>
+          <li><strong>Firm quote over the phone</strong> The price you hear is the price on the invoice.</li>
+          <li><strong>Installed same or next day</strong> Licensed installer, to code, old unit hauled away.</li>
+        </ol>
+      </section>
+
+      {%- comment -%} Both halves of the cluster: the service page and the town page. {%- endcomment -%}
+      {% assign area = site.areas | where: "short_name", page.town | first %}
+      <div class="cta-actions">
+        <a class="btn btn-ghost" href="{{ page.service_url | relative_url }}">More about {{ page.product }} →</a>
+        {% if area %}<a class="btn btn-ghost" href="{{ area.url | relative_url }}">Plumbing in {{ page.town }} →</a>{% endif %}
+      </div>
+    </div>
+
+    {% include callback.html %}
+    {% include reviews.html limit=2 heading="From customers nearby" %}
+    {% include faq.html faq=page.faq %}
+  </div>
+  {% include cta.html %}
+</article>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": {{ page.product | jsonify }},
+  "areaServed": {{ page.town | jsonify }},
+  "provider": {"@type": "Plumber", "name": {{ c.name | jsonify }}, "telephone": {{ c.phone | jsonify }}, "url": "{{ site.url }}{{ site.baseurl }}/"},
+  "description": {{ page.summary | jsonify }}
+}
+</script>

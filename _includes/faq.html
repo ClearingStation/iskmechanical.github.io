@@ -1,0 +1,30 @@
+{%- comment -%}
+Renders a page's `faq:` front-matter list as accessible <details> items
+plus valid FAQPage structured data. Usage: {% include faq.html faq=page.faq %}
+{%- endcomment -%}
+{% if include.faq and include.faq.size > 0 %}
+<section class="faq">
+  <h2>Common questions</h2>
+  {% for item in include.faq %}
+  <details class="faq-item">
+    <summary>{{ item.q }}</summary>
+    <p>{{ item.a }}</p>
+  </details>
+  {% endfor %}
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {% for item in include.faq %}
+    {
+      "@type": "Question",
+      "name": {{ item.q | jsonify }},
+      "acceptedAnswer": { "@type": "Answer", "text": {{ item.a | jsonify }} }
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+{% endif %}

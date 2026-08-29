@@ -1,0 +1,28 @@
+{% assign c = site.data.company %}
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <!-- Swap this wordmark for the ISK logo image: assets/img/logo.png -->
+      <span class="brand-name">ISK Mechanical</span>
+      <span class="brand-sub">Plumbing · {{ c.town }} &amp; {{ c.city }}</span>
+    </a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <!-- Audience switch lives inside the nav: segmented control on desktop,
+           first row of the dropdown on mobile. `audience: commercial` front
+           matter lights up the Commercial side. -->
+      <div class="aud-toggle" aria-label="Choose customer type">
+        <a href="{{ '/' | relative_url }}" {% if page.audience != 'commercial' %}class="active" aria-current="true"{% endif %}>Homeowners</a>
+        <a href="{{ '/commercial/' | relative_url }}" {% if page.audience == 'commercial' %}class="active" aria-current="true"{% endif %}>Commercial</a>
+      </div>
+      <a href="{{ '/services/' | relative_url }}">Services</a>
+      <a href="{{ '/areas/' | relative_url }}">Areas</a>
+      <a href="{{ '/reviews/' | relative_url }}">Reviews</a>
+      <a href="{{ '/about/' | relative_url }}">About</a>
+    </nav>
+    <a class="btn btn-call header-call" href="tel:{{ c.phone_tel }}" data-track="call-header">Call {{ c.phone }}</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="nav-toggle-bars" aria-hidden="true"></span>
+      Menu
+    </button>
+  </div>
+</header>

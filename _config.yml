@@ -1,0 +1,64 @@
+# Site configuration.
+# Company facts (name, phone, address, hours) live in _data/company.yml — edit there.
+
+title: ISK Mechanical Services
+tagline: Your local plumber
+description: >-
+  Plumbing repair, drain cleaning, water heaters and emergency service
+  in Selkirk and Winnipeg, Manitoba. Licensed, insured, local.
+
+# Set these before going live.
+# For a GitHub Pages project site, url is https://<user>.github.io and baseurl is /<repo>.
+url: ""
+baseurl: ""
+
+lang: en
+timezone: America/Edmonton
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+collections:
+  services:
+    output: true
+    permalink: /services/:name/
+  areas:
+    output: true
+    permalink: /areas/:name/
+  guides:
+    output: true
+    permalink: /guides/:name/
+  projects:
+    output: true
+    permalink: /projects/:name/
+  # Per-town product landing pages for local search ("hot water tank replacement gimli")
+  local:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope: {type: services}
+    values: {layout: service}
+  - scope: {type: areas}
+    values: {layout: area}
+  - scope: {type: guides}
+    values: {layout: guide}
+  - scope: {type: projects}
+    values: {layout: project}
+  - scope: {type: local}
+    values: {layout: local}
+  - scope: {path: ""}
+    values:
+      layout: page
+      image: /assets/img/hero.jpg   # default og:image for social shares
+
+sass:
+  style: compressed
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - hero-samples   # design mockups, not part of the live site

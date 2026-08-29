@@ -1,0 +1,169 @@
+---
+layout: default
+---
+{%- comment -%}
+Local landing page. Kept deliberately short: one screen of hero, the three
+priced jobs, the part only a local plumber could write, town-qualified links,
+and questions people actually type. Every link and heading carries the town
+name — that, plus Service/FAQ/Breadcrumb schema, is what ranks.
+{%- endcomment -%}
+{% assign c = site.data.company %}
+{% assign town = page.short_name | default: page.title %}
+{% assign local_pages = site.local | where: "town", town | sort: "order" %}
+<article class="area-page">
+
+<!-- HERO — keyword in the H1, the answer in the first two lines -->
+<section class="hero band-dark">
+  {% include hero-bg.html %}
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-tag">
+        <span class="dot"></span>
+        {{ page.hero_tag | default: town }}
+      </div>
+      <h1>{{ page.heading | default: page.title }}</h1>
+      <p class="hero-price">{{ page.hero_line }}</p>
+      <p class="lead">{{ page.hero_lead | default: page.summary }}</p>
+      <div class="cta-actions">
+        <a class="btn btn-call btn-lg" href="tel:{{ c.phone_tel }}" data-track="call-area-{{ page.slug }}">Call {{ c.phone }}</a>
+        {% if c.sms_enabled %}<a class="btn btn-ghost-light btn-lg" href="sms:{{ c.phone_tel }}" data-track="text-area-{{ page.slug }}">Text Us a Photo</a>{% endif %}
+      </div>
+      <ul class="hero-creds">
+        {% for cred in c.credentials %}<li>{{ cred }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% include callback.html style="card" %}
+  </div>
+</section>
+
+<div class="wrap">
+  {% include breadcrumbs.html section="Service Areas" section_url="/areas/" %}
+</div>
+
+<!-- THE THREE PRICED JOBS — these carry the "<product> replacement <town>" searches -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Quoted by phone</p>
+      <h2>{{ page.products_heading | default: "What we replace most in this area" }}</h2>
+      <p class="lede">{{ page.products_lede }}</p>
+    </div>
+    <div class="product-cards">
+      {% if local_pages.size > 0 %}
+        {% for l in local_pages %}
+        {%- comment -%} Prices read "<how it's quoted> — <what you get>". Lead with the promise. {%- endcomment -%}
+        {% assign price_parts = l.price | split: "—" %}
+        {% assign promise = price_parts[1] | default: l.price | strip | capitalize %}
+        <div class="product-card">
+          <h3>{{ l.product }}</h3>
+          <p class="price">{{ promise }} <small>{{ price_parts[0] | strip | downcase }}</small></p>
+          <p>{{ l.summary | truncate: 165 }}</p>
+          <a class="btn btn-ghost" href="{{ l.url | relative_url }}">{{ l.title }} →</a>
+        </div>
+        {% endfor %}
+      {% else %}
+        {% assign lead_slugs = "water-heaters,sump-pumps,furnaces" | split: "," %}
+        {% for slug in lead_slugs %}
+        {% assign s = site.services | where: "slug", slug | first %}
+        <div class="product-card">
+          <h3>{{ s.title }}</h3>
+          <p class="price">Quoted by phone <small>same or next day</small></p>
+          <p>{{ s.summary | truncate: 165 }}</p>
+          <a class="btn btn-ghost" href="{{ s.url | relative_url }}">{{ s.title }} in {{ town }} →</a>
+        </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL KNOWLEDGE — the unique content that keeps this off the doorway-page pile -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="area-cols">
+      <div class="prose">
+        {{ content }}
+        {% if page.points %}
+        <ul class="rule-list">
+          {% for p in page.points %}<li>{{ p }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      {% if page.photo_src %}
+      {% include photo.html src=page.photo_src alt=page.photo_alt %}
+      {% else %}
+      {% include photo.html label=page.photo_label %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE LINKS — town-qualified anchor text, trimmed to the ones people search -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Also here</p>
+      <h2>Plumbing &amp; heating services in {{ town }}</h2>
+    </div>
+    <ul class="link-rows">
+      {% assign sorted_services = site.services | sort: "order" %}
+      {% for s in sorted_services limit: 8 %}
+      <li><a href="{{ s.url | relative_url }}"><strong>{{ s.title }} in {{ town }}</strong><span>{{ s.symptom }}</span></a></li>
+      {% endfor %}
+      {% assign emergency = site.services | where: "slug", "emergency-plumbing" | first %}
+      <li><a href="{{ emergency.url | relative_url }}"><strong>Emergency plumber in {{ town }}</strong><span>{{ emergency.symptom }}</span></a></li>
+      <li><a href="{{ '/services/' | relative_url }}"><strong>Every service we offer</strong><span>Drains, sewer lines, leaks, frozen pipes, toilets, faucets and more.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- REVIEWS — the include stays silent until there are real ones, so does the band -->
+{% assign reviews = site.data.reviews.reviews %}
+{% if reviews.size > 0 or c.google_business_url != "" %}
+<section class="section section-alt">
+  <div class="wrap">
+    {% include reviews.html limit=2 heading="From customers around here" %}
+  </div>
+</section>
+{% endif %}
+
+<!-- COVERAGE + FAQ — place names and real search phrases, both schema-backed -->
+<section class="section section-alt">
+  <div class="wrap">
+    {% if page.communities %}
+    <div class="section-head">
+      <p class="kicker">Coverage</p>
+      <h2>Towns we cover on this route</h2>
+    </div>
+    <ul class="tag-list">
+      {% for n in page.communities %}<li>{{ n }}</li>{% endfor %}
+    </ul>
+    <p class="lede" style="margin-top:1.25rem">Close by but not on the list? Call — if we can't get to you we'll say so straight away. Also serving
+      {% assign other_areas = site.areas | sort: "order" %}
+      {% for a in other_areas %}{% unless a.url == page.url %}<a href="{{ a.url | relative_url }}">{{ a.short_name | default: a.title }}</a>{% unless forloop.last %}, {% endunless %}{% endunless %}{% endfor %}.
+    </p>
+    {% endif %}
+    {% include faq.html faq=page.faq %}
+  </div>
+</section>
+
+{% include cta.html heading=page.cta_heading lede=page.cta_lede %}
+</article>
+
+{%- comment -%}
+Service schema rather than a second LocalBusiness — the page already carries
+the Plumber entity from schema-business.html, and this one names the towns.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Plumbing, heating and gas fitting",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.summary | jsonify }},
+  "provider": {"@type": "Plumber", "name": {{ c.name | jsonify }}, {% unless c.phone contains "[" %}"telephone": {{ c.phone | jsonify }}, {% endunless %}"url": "{{ site.url }}{{ site.baseurl }}/"},
+  "areaServed": [
+    {% for n in page.communities %}{"@type": "Place", "name": {{ n | jsonify }}}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}
+</script>

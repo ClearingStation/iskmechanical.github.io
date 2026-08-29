@@ -1,0 +1,38 @@
+{% assign c = site.data.company %}
+{%- comment -%}
+LocalBusiness/Plumber schema. Fields still containing "[" placeholders are
+omitted automatically so invalid data never ships.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Plumber",
+  "name": {{ c.name | jsonify }},
+  "url": "{{ site.url }}{{ site.baseurl }}/",
+  {% unless c.phone contains "[" %}"telephone": {{ c.phone | jsonify }},{% endunless %}
+  {% unless c.email contains "[" %}"email": {{ c.email | jsonify }},{% endunless %}
+  {% unless c.address contains "[" %}
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": {{ c.address | jsonify }},
+    "addressLocality": {{ c.town | jsonify }},
+    "addressRegion": {{ c.region | jsonify }},
+    "postalCode": {{ c.postal_code | jsonify }}
+  },
+  {% endunless %}
+  {% unless c.town contains "[" %}
+  "areaServed": [
+    {"@type": "City", "name": {{ c.town | jsonify }}},
+    {"@type": "City", "name": {{ c.city | jsonify }}}
+  ],
+  {% endunless %}
+  {% if c.review_rating != "" and c.review_count != "" %}
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": {{ c.review_rating | jsonify }},
+    "reviewCount": {{ c.review_count | jsonify }}
+  },
+  {% endif %}
+  "priceRange": "$$"
+}
+</script>

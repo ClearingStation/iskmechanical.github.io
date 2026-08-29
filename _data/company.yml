@@ -1,0 +1,90 @@
+# ─────────────────────────────────────────────────────────────
+# THE ONE FILE TO EDIT.
+# Every page pulls company facts from here. Replace remaining
+# [PLACEHOLDER] values with real information. Never invent facts.
+# ─────────────────────────────────────────────────────────────
+
+name: ISK Mechanical Services
+legal_name: "10143196 Manitoba Ltd. o/a ISK Mechanical Services"
+gst_line: "GST-registered Manitoba business"
+
+# Phone. phone_tel must be digits in E.164 form.
+phone: "(204) 555-0187"
+phone_tel: "+12045550187"
+email: "bids@iskmechanical.ca"
+
+# Geography
+town: "Selkirk"                # home town
+city: "Winnipeg"               # adjacent major city
+region: "Manitoba"
+address: "[STREET ADDRESS]"
+postal_code: "[POSTAL CODE]"
+
+# Surrounding communities actually served — from the invoice book:
+# addresses cluster in Selkirk, Gimli, the beach communities and Winnipeg.
+communities:
+  - "Selkirk"
+  - "Gimli"
+  - "St. Andrews"
+  - "East Selkirk"
+  - "Lockport"
+  - "Sandy Hook"
+  - "Lester Beach"
+  - "Victoria Beach"
+  - "Morris"
+  - "Winnipeg"
+  - "the Interlake"
+
+# Operations — only claim what is true
+hours: "[HOURS, e.g. Mon–Fri 8:00–17:00]"
+emergency_service: true        # set false if no after-hours service
+emergency_note: "[EMERGENCY AVAILABILITY, e.g. 24/7 emergency line]"
+
+# Referral trust line — shown prominently in the homepage hero. Only claim
+# what's true; naming the specific store ("Selkirk Home Hardware") is both
+# stronger and safer than the chain name alone. Leave blank to hide.
+referral_line: "The number the Home Hardware counter gives out."
+# Logo: set ONLY after the store's dealer-owner has given written permission
+# to use their mark. Drop the file in /assets/img/ and put its path here.
+referral_logo: ""              # e.g. "/assets/img/home-hardware.svg"
+
+# Credentials — from the company's own materials
+years_in_business: "[YEARS IN BUSINESS]"
+license: "[LICENSE / PERMIT NUMBER]"
+credentials:
+  - "Manitoba Licensed"
+  - "Licensed Gas Fitters"
+  - "WCB Covered"
+  - "Fully Insured"
+  - "Red Seal Journeymen"
+insured: true
+owner: "[OWNER NAME]"
+
+# From-prices for the three lead products, shown on the homepage cards.
+# Real numbers only — leave blank to show "Priced on the phone" instead.
+price_tank: ""                 # e.g. "From $1,650 installed"
+price_sump: ""                 # e.g. "From $700 installed"
+price_furnace: ""              # e.g. "From $5,900 installed"
+
+# Reviews — real numbers only. Leave blank to hide the rating line.
+review_rating: ""              # e.g. "4.9"
+review_count: ""               # e.g. "87"
+google_business_url: ""        # link to Google Business Profile
+
+# Texting: set true ONLY if the phone number above can receive SMS/MMS.
+# Adds "Text us a photo" options everywhere — the single biggest conversion
+# lever for people who won't make a phone call.
+sms_enabled: true
+
+# Online booking: paste a scheduler link (Jobber, Housecall Pro, Calendly…)
+# and every "Book Service" button on the site points there instead of /contact.
+booking_url: ""
+
+# Forms: powers the callback forms, contact form and commercial bid form.
+# Default uses FormSubmit.co keyed to the email above — no signup needed;
+# the FIRST submission emails you an activation link, click it once and all
+# forms are live. Swap for a Formspree/Basin endpoint any time.
+form_endpoint: "https://formsubmit.co/bids@iskmechanical.ca"
+
+# Analytics: GA4 measurement ID, e.g. "G-XXXXXXX". Blank = no analytics loaded.
+analytics_id: ""

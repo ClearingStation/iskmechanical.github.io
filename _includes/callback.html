@@ -1,0 +1,28 @@
+{% assign c = site.data.company %}
+{%- comment -%}
+"We call you back" lead form — the primary form-based CTA.
+Two fields, one row: first name + phone, and we call them.
+Usage: {% include callback.html %}  — steel box, used on service/area pages
+       {% include callback.html style="card" %} — hero-card variant
+{%- endcomment -%}
+<aside class="callback {% if include.style == 'card' %}hero-card{% endif %}" id="callback">
+  {% if include.style == 'card' %}
+  <h2 class="cb-head">We'll Call You</h2>
+  <div class="sub">Two fields — a real person calls you back</div>
+  {% else %}
+  <h2>Not up for a phone call right now?</h2>
+  <p>Fair enough. Leave your number and we'll do the calling — a real person, who listens first and tells you the next step. Nothing is booked, sold or decided until you say so.</p>
+  {% endif %}
+  <form class="form cb-row" action="{{ c.form_endpoint }}" method="POST">
+    <input type="hidden" name="_subject" value="Callback request — {{ page.title | default: site.title }}">
+    <input type="hidden" name="page" value="{{ page.url }}">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+    {% if site.url != "" %}<input type="hidden" name="_next" value="{{ site.url }}{{ '/thanks/' | relative_url }}">{% endif %}
+    <input name="first_name" type="text" required autocomplete="given-name"
+           placeholder="First name" aria-label="First name">
+    <input name="phone" type="tel" required autocomplete="tel"
+           placeholder="Phone number" aria-label="Phone number">
+    <button class="btn btn-call" type="submit" data-track="callback-submit">Call Me Back</button>
+  </form>
+  <p class="callback-alt">Faster: <a href="tel:{{ c.phone_tel }}" data-track="call-callback">call {{ c.phone }}</a>{% if c.sms_enabled %} or <a href="sms:{{ c.phone_tel }}" data-track="text-callback">text a photo</a>{% endif %}.</p>
+</aside>

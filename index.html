@@ -1,0 +1,189 @@
+---
+layout: default
+title: "Hot Water Tanks, Sump Pumps & Furnaces — Selkirk, Gimli & the Interlake"
+description: >-
+  Hot water tanks, sump pumps and furnaces replaced fast — quoted over the
+  phone. Gas piping and plumbing across Selkirk, Gimli, the Interlake and
+  Winnipeg. Licensed gas fitters. Call (204) 555-0187.
+faq:
+  - q: "How fast can you replace my hot water tank?"
+    a: "Usually same or next day. Tell us the tank size and fuel type over the phone (a photo of the rating plate helps), we quote it on the spot, and install as soon as the unit is in hand."
+  - q: "What if you find something extra once you're on site?"
+    a: "Then we stop, show you what we found, and give you a new number before touching anything. For standard replacements — tanks, sump pumps, pressure tanks — that's rare: the phone quote is the invoice."
+  - q: "Do you serve my area?"
+    a: "We're based in Selkirk and work across Gimli, the Interlake beach communities and Winnipeg daily. If you're nearby and not sure, call — if we can't get to you, we'll say so straight away."
+  - q: "Are you licensed for gas work?"
+    a: "Yes — licensed gas fitters and Red Seal journeymen. Gas lines, furnaces, garage heaters and appliance hookups are done to code and to permit, with documentation on request."
+---
+{% assign c = site.data.company %}
+
+<!-- HERO — lead product: hot water tank replacement -->
+<section class="hero band-dark">
+  {% include hero-bg.html %}
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Hot Water Tanks · {{ c.town }}, Gimli &amp; the Interlake
+      </div>
+      <h1>No hot water?<br><em>New tank, installed fast.</em></h1>
+      <p class="hero-price">Quoted over the phone. Installed same or next day.</p>
+      <p class="lead">One call gets you a firm price: tell us the tank size and fuel type, we quote it on the spot, and in most cases the new tank is in the same or next day. Old unit hauled away.</p>
+      <div class="cta-actions">
+        <a class="btn btn-call btn-lg" href="tel:{{ c.phone_tel }}" data-track="call-hero">Call {{ c.phone }}</a>
+        <a class="btn btn-ghost-light btn-lg" href="{{ '/services/water-heaters/' | relative_url }}" data-track="hero-tanks">Tank Replacement Details</a>
+      </div>
+      {% if c.referral_line != "" %}
+      <p class="hero-referral">
+        {%- if c.referral_logo != "" %}<img src="{{ c.referral_logo | relative_url }}" alt="" height="28">{% endif -%}
+        {{ c.referral_line }}
+      </p>
+      {% endif %}
+      <ul class="hero-creds">
+        {% for cred in c.credentials %}<li>{{ cred }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% include callback.html style="card" %}
+  </div>
+</section>
+
+<!-- PRICED PRODUCTS — the three offers people actually buy -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">The big three</p>
+      <h2>Three jobs. One phone call each.</h2>
+      <p class="lede">Our most common jobs are straightforward swaps with a known price. Pick yours, call, and we'll confirm the number before anyone drives out.</p>
+    </div>
+    <div class="product-cards">
+      <div class="product-card">
+        <h3>Hot Water Tank</h3>
+        <p class="price">{{ c.price_tank | default: "Priced on the phone" }} <small>installed same or next day</small></p>
+        <p>Like-for-like replacement, gas or electric, done same or next day. Old tank hauled away. Elements and anode rods repairable too — we'll tell you which case you're in.</p>
+        <a class="btn btn-ghost" href="{{ '/services/water-heaters/' | relative_url }}">Hot Water Tanks →</a>
+      </div>
+      <div class="product-card">
+        <h3>Sump Pump</h3>
+        <p class="price">{{ c.price_sump | default: "Priced on the phone" }} <small>in before the melt</small></p>
+        <p>A pump that sat quiet all winter fails during the first big melt — replace it before the water tests it. Properly sized, float and check valve tested, battery backup available for finished basements.</p>
+        <a class="btn btn-ghost" href="{{ '/services/sump-pumps/' | relative_url }}">Sump Pumps →</a>
+      </div>
+      <div class="product-card">
+        <h3>Furnace</h3>
+        <p class="price">{{ c.price_furnace | default: "Priced on the phone" }} <small>no-heat priority</small></p>
+        <p>Full furnace replacement and no-heat service calls. Tell us the model and symptoms — we'll give you the honest repair-vs-replace picture and a firm quote before work starts.</p>
+        <a class="btn btn-ghost" href="{{ '/services/furnaces/' | relative_url }}">Furnaces →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS — the replacement flow -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">How it works</p>
+      <h2>Call today. Installed tomorrow.</h2>
+    </div>
+    <ol class="steps">
+      <li><strong>Call and tell us what stopped working</strong> Tank, pump or furnace — a photo of the unit and its rating plate is all we need. {% if c.sms_enabled %}<a href="sms:{{ c.phone_tel }}" data-track="text-how">Text it to {{ c.phone }}</a>.{% endif %}</li>
+      <li><strong>Firm quote over the phone</strong> For standard replacements you get the price on that first call — not "we'll send someone to look."</li>
+      <li><strong>Installed same or next day</strong> Licensed installer, to code, old unit hauled away. You pay what we quoted.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- MORE FIXED-SCOPE WORK — remaining product lineup, in priority order -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Also priced &amp; proven</p>
+      <h2>More jobs we do every week</h2>
+    </div>
+    <ul class="link-rows">
+      <li><a href="{{ '/services/gas-piping/' | relative_url }}"><strong>Gas piping</strong><span>BBQ lines, garage heaters, appliance hookups — licensed gas fitters.</span></a></li>
+      <li><a href="{{ '/services/water-treatment/' | relative_url }}"><strong>Well pressure tanks &amp; water treatment</strong><span>Pressure tank replacement for rural and well-water homes.</span></a></li>
+      <li><a href="{{ '/services/bathrooms/' | relative_url }}"><strong>Shower replacement</strong><span>Full shower swaps as one quoted job. Toilet replacements too.</span></a></li>
+      <li><a href="{{ '/services/boilers/' | relative_url }}"><strong>Boilers &amp; in-floor heat</strong><span>Cottage and cabin heating — Sandy Hook to Victoria Beach.</span></a></li>
+      <li><a href="{{ '/services/cottage-services/' | relative_url }}"><strong>Cottage opening &amp; winterization</strong><span>Scheduled spring startups and fall shutdowns — booked once, every year.</span></a></li>
+      <li><a href="{{ '/services/drain-cleaning/' | relative_url }}"><strong>Drains</strong><span>Blocked drains cleared fast; jetting for commercial lines.</span></a></li>
+      <li><a href="{{ '/services/' | relative_url }}"><strong>Everything else</strong><span>Leaks, frozen pipes, toilets, faucets — full service list.</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- EMERGENCY HELP -->
+{% include emergency.html %}
+
+<!-- WHY TRUST US -->
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Why ISK</p>
+      <h2>What you can<br>hold us to.</h2>
+    </div>
+    <div class="why-grid">
+      <div><div class="why-num">01 / Priced</div><h3>The quote is the price</h3><p>Standard replacements are quoted over the phone and invoiced at that number. Anything unexpected gets shown to you before it gets worked on.</p></div>
+      <div><div class="why-num">02 / Licensed</div><h3>Gas done to code</h3><p>Licensed gas fitters and Red Seal journeymen. Furnaces, gas lines and heaters installed to permit.</p></div>
+      <div><div class="why-num">03 / Fast</div><h3>Same or next day</h3><p>No hot water, no heat and a flooding basement don't wait — neither does our schedule for them.</p></div>
+      <div><div class="why-num">04 / Local</div><h3>Based in {{ c.town }}</h3><p>On the road across Gimli, the Interlake and {{ c.city }} every day — you're on the route, not a detour.</p></div>
+      <div><div class="why-num">05 / Reachable</div><h3>We answer the phone</h3><p>You talk to a person, not a menu.</p></div>
+      <div><div class="why-num">06 / Tidy</div><h3>Done means cleaned up</h3><p>The old unit leaves on our truck and the workspace is left the way we found it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section">
+  <div class="wrap">
+    {% include reviews.html limit=4 %}
+  </div>
+</section>
+
+<!-- COMMERCIAL / CONTRACTORS — separate audience, quote-led not price-led -->
+<section class="section band-dark" id="commercial">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker kicker-light">Shops &amp; contractors</p>
+      <h2>Your on-call <em>mechanical department.</em></h2>
+      <p class="lede" style="color:var(--dark-body)">Machine shops, GCs, property managers, trailer-park operators and cottage associations keep us on call for the work behind the walls: hourly labour crews, plumbing rough-ins, underground and process piping, exhaust and unit heaters, washroom and lunchroom fit-outs. Everything from a service call to a full shop fit-out, delivered.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-ghost-light btn-lg" href="{{ '/commercial/' | relative_url }}" data-track="to-commercial">Request a Quote or Site Visit →</a>
+    </div>
+    <p style="color:var(--dark-mute);font-size:0.9rem">Building new? Rough-ins are quoted here too — send the plans, get a bid.</p>
+  </div>
+</section>
+
+<!-- SERVICE AREA -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Where we work</p>
+      <h2>{{ c.town }}, Gimli &amp; the Interlake — plus {{ c.city }}</h2>
+      <p class="lede">Based in {{ c.town }}. On the road through the Interlake and the beach communities every day, and into {{ c.city }} regularly.</p>
+    </div>
+    <div class="area-cols">
+      {% assign sorted_areas = site.areas | sort: "order" %}
+      {% for a in sorted_areas %}
+      <div>
+        <h3><a href="{{ a.url | relative_url }}">{{ a.title }}</a></h3>
+        <p>{{ a.summary }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <ul class="tag-list" style="margin-top:1.5rem">
+      {% for n in c.communities %}<li>{{ n }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="wrap">
+    {% include faq.html faq=page.faq %}
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+{% include cta.html heading="Know what it costs before we leave the shop." lede="Call with the tank size, pump model or furnace symptoms — you'll have a firm price before you hang up." %}

@@ -1,0 +1,15 @@
+{% assign c = site.data.company %}
+<!-- Final CTA band. Optional: include cta.html heading="..." lede="..." -->
+<section class="cta-band band-dark">
+  <div class="wrap">
+    <p class="kicker kicker-light">Get in touch</p>
+    <h2>{{ include.heading | default: "Two minutes on the phone settles it." }}</h2>
+    <p>{{ include.lede | default: "Tell us what's going on — before you hang up you'll know the next step and what it costs." }}</p>
+    <div class="cta-actions">
+      <a class="btn btn-call btn-lg" href="tel:{{ c.phone_tel }}" data-track="call-cta">Call {{ c.phone }}</a>
+      {% if c.sms_enabled %}<a class="btn btn-text btn-lg" href="sms:{{ c.phone_tel }}" data-track="text-cta">Text Us</a>{% endif %}
+      <a class="btn btn-ghost-light btn-lg" href="{% if c.booking_url != '' %}{{ c.booking_url }}{% else %}{{ '/contact/' | relative_url }}{% endif %}" data-track="request-cta">Request Service</a>
+    </div>
+    <p class="cta-area">Based in {{ c.town }} · Serving {{ c.city }} and the Interlake</p>
+  </div>
+</section>

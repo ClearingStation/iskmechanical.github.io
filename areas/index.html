@@ -1,0 +1,93 @@
+---
+layout: default
+title: "Service Areas"
+description: "Where ISK Mechanical works: Selkirk, Winnipeg, Gimli, the beach communities and the Interlake. Quoted by phone, installed same or next day."
+permalink: /areas/
+---
+{% assign c = site.data.company %}
+
+<!-- HERO -->
+<section class="hero band-dark">
+  {% include hero-bg.html %}
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-tag">
+        <span class="dot"></span>
+        {{ c.town }} · {{ c.city }} · Gimli &amp; the Interlake
+      </div>
+      <h1>Find your town.<br><em>We're already on that road.</em></h1>
+      <p class="hero-price">Based in {{ c.town }}. Quoted by phone. Installed same or next day.</p>
+      <p class="lead">Pick the area you're calling from — each page has the local details, the jobs we do there most, and the number that reaches a person rather than a menu.</p>
+      <div class="cta-actions">
+        <a class="btn btn-call btn-lg" href="tel:{{ c.phone_tel }}" data-track="call-areas-hero">Call {{ c.phone }}</a>
+        {% if c.sms_enabled %}<a class="btn btn-ghost-light btn-lg" href="sms:{{ c.phone_tel }}" data-track="text-areas-hero">Text Us a Photo</a>{% endif %}
+      </div>
+      <ul class="hero-creds">
+        {% for cred in c.credentials %}<li>{{ cred }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% include callback.html style="card" %}
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="{{ '/' | relative_url }}">Home</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">Service Areas</span>
+  </nav>
+</div>
+
+<!-- THE AREAS -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Where we work</p>
+      <h2>Four areas, one crew</h2>
+      <p class="lede">We're based in {{ c.town }} and on the road through {{ c.city }}, Gimli and the Interlake every week — so none of these is a special trip we have to price like one.</p>
+    </div>
+    <ul class="link-rows">
+      {% assign areas = site.areas | sort: "order" %}
+      {% for a in areas %}
+      <li><a href="{{ a.url | relative_url }}"><strong>{{ a.short_name | default: a.title }}</strong><span>{{ a.summary | truncate: 110 }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<!-- TOWN + PRODUCT LANDING PAGES -->
+{% assign locals = site.local %}
+{% if locals.size > 0 %}
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Straight to the job</p>
+      <h2>Replacements by town</h2>
+      <p class="lede">Know what you need? Go straight to the page for it — every one of these is quoted over the phone.</p>
+    </div>
+    <ul class="link-rows">
+      {% for l in locals %}
+      <li><a href="{{ l.url | relative_url }}"><strong>{{ l.title }}</strong><span>{{ l.price }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<!-- COMMUNITIES -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="kicker">Coverage</p>
+      <h2>Communities we serve</h2>
+    </div>
+    <ul class="tag-list">
+      {% for n in c.communities %}<li>{{ n }}</li>{% endfor %}
+    </ul>
+    <p class="lede" style="margin-top:1.25rem">Close to one of these but not on the list? Call — if we can't get to you, we'll tell you who can.</p>
+  </div>
+</section>
+
+{% include emergency.html %}
+
+{% include cta.html heading="Tell us your town and what's wrong." lede="Standard replacements get a firm price on the first call, wherever you're calling from." %}
